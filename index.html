@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A professional-grade macOS-like desktop environment built with vanilla HTML, CSS, and JavaScript"
+    />
+    <meta name="theme-color" content="#3b82f6" />
+    <title>macOS Web - Desktop Environment</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="/icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+  </head>
+  <body>
+    <!-- Menu Bar -->
+    <div id="menu-bar">
+      <div class="menu-bar-left">
+        <div class="menu-item logo">
+          <span>🍎</span>
+        </div>
+        <div class="menu-item">Finder</div>
+        <div class="menu-item">File</div>
+        <div class="menu-item">Edit</div>
+        <div class="menu-item">View</div>
+        <div class="menu-item">Go</div>
+        <div class="menu-item">Window</div>
+        <div class="menu-item">Help</div>
+      </div>
+      <div class="menu-bar-right">
+        <div class="menu-icon">🔋</div>
+        <div class="menu-icon">📶</div>
+        <div class="menu-icon" id="spotlight-trigger" title="Spotlight Search (⌘Space)">🔍</div>
+        <div class="menu-icon" id="notification-trigger" title="Notifications">🔔</div>
+        <div id="menu-clock"></div>
+      </div>
+    </div>
+
+    <!-- Spotlight Search -->
+    <div id="spotlight" class="spotlight-hidden">
+      <input type="text" id="spotlight-input" placeholder="Spotlight Search" autocomplete="off" />
+      <div id="spotlight-results"></div>
+    </div>
+
+    <!-- Notification Center -->
+    <div id="notification-center" class="notification-hidden">
+      <div class="notification-header">
+        <span>Notifications</span>
+        <button id="clear-notifications">Clear All</button>
+      </div>
+      <div id="notifications-list"></div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="context-menu-hidden">
+      <div class="context-item" data-action="new-folder">📁 New Folder</div>
+      <div class="context-item" data-action="get-info">ℹ️ Get Info</div>
+      <div class="context-separator"></div>
+      <div class="context-item" data-action="change-wallpaper">🖼️ Change Wallpaper</div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop">
+      <!-- Desktop Icons (right side) -->
+      <div class="desktop-icons">
+        <div class="desktop-icon" data-app="finder">
+          <div class="icon-image">💾</div>
+          <div class="icon-label">Macintosh HD</div>
+        </div>
+        <div class="desktop-icon" data-app="documents">
+          <div class="icon-image">📄</div>
+          <div class="icon-label">Documents</div>
+        </div>
+        <div class="desktop-icon" data-app="notes">
+          <div class="icon-image">📝</div>
+          <div class="icon-label">Notes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dock -->
+    <div id="dock-container">
+      <div id="dock">
+        <div class="dock-app" data-app="finder" title="Finder">
+          <span class="dock-icon">😊</span>
+        </div>
+        <div class="dock-app" data-app="safari" title="Safari">
+          <span class="dock-icon">🧭</span>
+        </div>
+        <div class="dock-app" data-app="mail" title="Mail">
+          <span class="dock-icon">✉️</span>
+        </div>
+        <div class="dock-app" data-app="messages" title="Messages">
+          <span class="dock-icon">💬</span>
+        </div>
+        <div class="dock-app" data-app="music" title="Music">
+          <span class="dock-icon">🎵</span>
+        </div>
+        <div class="dock-separator"></div>
+        <div class="dock-app" data-app="notes" title="Notes">
+          <span class="dock-icon">📝</span>
+        </div>
+        <div class="dock-app" data-app="calculator" title="Calculator">
+          <span class="dock-icon">🔢</span>
+        </div>
+        <div class="dock-app" data-app="settings" title="System Preferences">
+          <span class="dock-icon">⚙️</span>
+        </div>
+        <div class="dock-separator"></div>
+        <div class="dock-app" data-app="about" title="About This Mac">
+          <span class="dock-icon">ℹ️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Window Template -->
+    <template id="window-template">
+      <div class="window">
+        <div class="window-titlebar">
+          <div class="window-controls">
+            <button class="window-btn close-btn" title="Close"></button>
+            <button class="window-btn minimize-btn" title="Minimize"></button>
+            <button class="window-btn maximize-btn" title="Maximize"></button>
+          </div>
+          <span class="window-title"></span>
+        </div>
+        <div class="window-content"></div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+    <script>
+      // Register service worker for PWA
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then(registration => {
+              console.log('ServiceWorker registered:', registration);
+            })
+            .catch(error => {
+              console.log('ServiceWorker registration failed:', error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
