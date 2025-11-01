@@ -25,7 +25,7 @@ jobs:
         echo "Generated changelog"
     
     - name: Create GitHub Release
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v2
       with:
         body_path: RELEASE_NOTES.md
         draft: false
@@ -40,7 +40,7 @@ jobs:
         tar -czf webos-project-${{ github.ref_name }}.tar.gz dist/
     
     - name: Upload release assets
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v2
       with:
         files: webos-project-${{ github.ref_name }}.tar.gz
       env:
